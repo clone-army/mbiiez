@@ -391,6 +391,12 @@ RTM change immediately: {rtm_change_immediately}
         
         # Secondary maps
         secondary_maps = rtv_config.get('secondary_maps', self.config.get('secondary_maps', []))
+        # Primary takes precedence, including maps added by the holiday rotation.
+        primary_map_names = {str(name).strip().casefold() for name in primary_maps}
+        secondary_maps = [
+            name for name in secondary_maps
+            if str(name).strip().casefold() not in primary_map_names
+        ]
         with open(self.secondary_maps_path, 'w') as f:
             for map_name in secondary_maps:
                 f.write(f"{map_name}\n")
